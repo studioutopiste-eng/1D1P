@@ -1,0 +1,71 @@
+.shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.navLink {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.navLink:hover {
+  color: var(--fg);
+}
+
+.main {
+  flex: 1;
+  padding: 72px 0 96px;
+}
+
+.footer {
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--border);
+}
+
+.footerNote {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+@media (max-width: 520px) {
+  .shell {
+    padding: 0 20px;
+  }
+
+  .header {
+    padding: 24px 0 36px;
+  }
+
+  .main {
+    padding: 56px 0 72px;
+  }
+}

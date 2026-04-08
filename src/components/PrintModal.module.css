@@ -1,0 +1,491 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+
+.panel {
+  background: #fafaf8;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(92vh, 880px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: slideUp 0.22s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  z-index: 2;
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  cursor: pointer;
+  color: #aaa;
+  line-height: 1;
+}
+
+.close:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.head {
+  padding: 1.35rem 3rem 0.75rem 1.25rem;
+  border-bottom: 1px solid #e8e8e4;
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #777;
+}
+
+.body {
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  flex: 1;
+}
+
+.sectionLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0 0 0.6rem;
+}
+
+.sectionLabelSpaced {
+  margin-top: 1.25rem;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: #666;
+  margin: 0 0 0.65rem;
+}
+
+.emptyMonth {
+  font-size: 0.85rem;
+  color: #999;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* 그리드 숫자 입력 */
+.gridInputRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gridInputGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.gridInputLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #999;
+}
+
+.gridStepper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e0e0dc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stepperBtn {
+  width: 32px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s;
+}
+
+.stepperBtn:hover:not(:disabled) {
+  background: #f0f0ec;
+}
+
+.stepperBtn:disabled {
+  color: #ccc;
+  cursor: default;
+}
+
+.stepperVal {
+  width: 36px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111;
+  border-left: 1.5px solid #e0e0dc;
+  border-right: 1.5px solid #e0e0dc;
+  line-height: 36px;
+}
+
+.gridTimes {
+  font-size: 1.1rem;
+  color: #bbb;
+  margin-top: 20px;
+}
+
+.gridResult {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 20px;
+}
+
+/* 사진 선택 썸네일 */
+.thumbGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .thumbGrid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.thumbWrap {
+  position: relative;
+  aspect-ratio: 1;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #e8e8e4;
+}
+
+.thumbWrap:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.thumbWrap.selected {
+  box-shadow: 0 0 0 2px #111;
+}
+
+.thumbWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbDay {
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  font-size: 0.6rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.orderBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.radioBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.radioLabel:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* 미리보기 */
+.previewSection {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e8e8e4;
+}
+
+.previewLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0 0 0.65rem;
+}
+
+.previewScroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 320px;
+  background: #f0f0ec;
+  padding: 12px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+}
+
+.captureBox {
+  display: inline-block;
+  background: #fff;
+  padding: 14px 14px 10px;
+  box-sizing: border-box;
+}
+
+/* 사진 그리드 (내보내기용) */
+.photoGrid {
+  display: grid;
+  gap: 4px;
+  background: #fff;
+}
+
+.photoSlot {
+  width: 100px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.photoSlot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.emptySlot {
+  width: 100%;
+  height: 100%;
+  background: #e8e8e4;
+}
+
+.slotFramed {
+  border: 1px solid #111;
+  box-sizing: border-box;
+}
+
+/* 날짜 오버레이 */
+.dateLabel {
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+/* 날짜 컨트롤 */
+.dateControls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dateOptions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 20px;
+}
+
+/* 위치 픽커 (3×3) */
+.positionPicker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.positionDot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+}
+
+.positionDot:hover:not(:disabled) {
+  background: #aaa;
+  transform: scale(1.15);
+}
+
+.positionDotActive {
+  background: #111 !important;
+}
+
+.positionDot:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stripGrayscale {
+  filter: grayscale(100%);
+}
+
+.footerBrand {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #999;
+  font-weight: 400;
+}
+
+.previewPlaceholder {
+  font-size: 0.8rem;
+  color: #aaa;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: #fff;
+  border-radius: 4px;
+  width: 100%;
+}
+
+/* 하단 버튼 */
+.footer {
+  flex-shrink: 0;
+  padding: 0.85rem 1.25rem 1.1rem;
+  border-top: 1px solid #e8e8e4;
+  display: flex;
+  gap: 0.65rem;
+  justify-content: flex-end;
+}
+
+.btnGhost {
+  padding: 0.65rem 1rem;
+  background: none;
+  border: 1px solid #d8d8d4;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #555;
+  font-family: inherit;
+}
+
+.btnGhost:hover:not(:disabled) {
+  border-color: #111;
+  color: #111;
+}
+
+.btnGhost:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btnSecondary {
+  padding: 0.65rem 1rem;
+  background: none;
+  border: 1px solid #111;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #111;
+  font-family: inherit;
+}
+
+.btnSecondary:hover:not(:disabled) {
+  background: #f0f0ec;
+}
+
+.btnSecondary:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btnPrimary {
+  padding: 0.65rem 1.25rem;
+  background: #111;
+  color: #fafaf8;
+  border: none;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btnPrimary:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

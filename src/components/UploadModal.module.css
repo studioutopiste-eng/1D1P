@@ -1,0 +1,135 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal {
+  background: #fafaf8;
+  width: 100%;
+  max-width: 440px;
+  padding: 2.4rem;
+  position: relative;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #aaa;
+  line-height: 1;
+}
+.date {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.6rem;
+  color: #111;
+}
+.dropZone {
+  border: 1px dashed #ddd;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+}
+.dropZone:hover, .dragging {
+  border-color: #111;
+  background: #f5f5f3;
+}
+.fileInput { display: none; }
+.dropText {
+  font-size: 0.8rem;
+  color: #aaa;
+  text-align: center;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.dropText strong { color: #111; font-weight: 500; }
+.previewWrap { height: 240px; position: relative; }
+.preview { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reset {
+  position: absolute;
+  bottom: 0.8rem;
+  right: 0.8rem;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.actions { display: flex; gap: 0.8rem; margin-top: 1.4rem; align-items: center; }
+
+.deleteBtn {
+  padding: 0.85rem 1rem;
+  background: none;
+  border: 1px solid #e0e0dc;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #c00;
+  margin-right: auto;
+}
+.deleteBtn:hover { border-color: #c00; }
+
+.deleteConfirm {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  font-size: 0.8rem;
+  color: #c00;
+}
+.deleteConfirmYes {
+  padding: 0.4rem 0.8rem;
+  background: #c00;
+  color: #fff;
+  border: none;
+  font-size: 0.72rem;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+}
+.deleteConfirmYes:hover { opacity: 0.85; }
+.cancel {
+  padding: 0.85rem 1.4rem;
+  background: none;
+  border: 1px solid #e0e0dc;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #555;
+}
+.cancel:hover { border-color: #555; }
+.save {
+  flex: 1;
+  padding: 0.85rem;
+  background: #111;
+  color: #fafaf8;
+  border: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.save:disabled { opacity: 0.3; cursor: default; }
+.save:not(:disabled):hover { opacity: 0.75; }
