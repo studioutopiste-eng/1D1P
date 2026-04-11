@@ -178,7 +178,7 @@ export function PrintModal({
 
   const handleShare = useCallback(async () => {
     if (order.length === 0) return
-    if (!navigator.share) {
+    if (!('share' in navigator)) {
       alert('이 브라우저는 공유 기능을 지원하지 않습니다.')
       return
     }
@@ -499,7 +499,7 @@ export function PrintModal({
           >
             닫기
           </button>
-          {navigator.share && (
+          {'share' in navigator && (
             <button
               type="button"
               className={styles.btnSecondary}
