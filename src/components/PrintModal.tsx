@@ -176,6 +176,37 @@ export function PrintModal({
     }
   }, [order.length, capture, viewYear, viewMonth, onClose])
 
+  const handleShare = useCallback(async () => {
+    if (order.length === 0) return
+    if (!navigator.share) {
+      alert('이 브라우저는 공유 기능을 지원하지 않습니다.')
+      return
+    }
+    setSaving(true)
+    try {
+      const canvas = await capture(3)
+      canvas.toBlob(async (blob) => {
+        if (!blob) throw new Error('Failed to create blob')
+        const file = new File(
+          [blob],
+          `1D1P_${viewYear}년${viewMonth + 1}월.png`,
+          { type: 'image/png' }
+        )
+        await navigator.share({
+          title: `1D1P - ${viewYear}년 ${MONTH_KO[viewMonth]}`,
+          text: '나의 일일 사진 기록 1D1P',
+          files: [file],
+        })
+      })
+    } catch (e) {
+      if (e instanceof Error && e.name !== 'AbortError') {
+        console.error(e)
+      }
+    } finally {
+      setSaving(false)
+    }
+  }, [order.length, capture, viewYear, viewMonth])
+
   if (!open) return null
 
   const entryByKey = Object.fromEntries(entries.map(e => [e.key, e])) as Record<
@@ -468,6 +499,17 @@ export function PrintModal({
           >
             닫기
           </button>
+          {navigator.share && (
+            <button
+              type="button"
+              className={styles.btnSecondary}
+              onClick={handleShare}
+              disabled={saving || order.length === 0 || entries.length === 0}
+              title="Instagram, 블로그 등으로 공유"
+            >
+              {saving ? '공유 중…' : '공유'}
+            </button>
+          )}
           <button
             type="button"
             className={styles.btnSecondary}
